@@ -1,0 +1,16 @@
+.secondary__btn{
+    border:.85px solid salmon;
+    background-color: var(--primary-color);
+    border-radius: var(--border-radius);
+    outline: hidden;
+    color:white;
+}
+.overlay-btn{
+    padding:.5rem;
+    margin:.5rem;
+}
+.overlay-btn:hover{
+    box-shadow: 5px 5px 5px 5px rgba(255,245,245,.08) ;
+    color:var(--primary-color);
+    background-color: white;
+}

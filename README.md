@@ -1,29 +1,70 @@
+# Getting Started with Create React App
 
-About the Project
+This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
-The Airbnb Clone Project is a comprehensive, real-world application designed to simulate the development of a robust booking platform like Airbnb. It involves a deep dive into full-stack development, focusing on backend systems, database design, API development, and application security. This project enables learners to understand complex architectures, workflows, and collaborative team dynamics while building a scalable web application.
+## Available Scripts
 
-Team Roles
-    Business Analyst
-    - Turns the customers needs into tangible ideas and requirements to deliver the required customer results
+In the project directory, you can run:
 
-    Product Owner
-    - They are responsible for planning and strategizing, will come up with ways to make the product a success
+### `npm start`
 
-Technology Stack
-Django, MySQL, and GraphQL in a unified ecosystem.
-    Django - a high-level Python web framework designed to help developers build robust, secure, and scalable web applications quickly and efficiently.
-            It follows the Model–View–Template (MVT) architectural pattern, similar to MVC (Model–View–Controller).
-    
-    MySQL - a relational database management system (RDBMS) based on SQL (Structured Query Language).
-            It stores data in tables (rows and columns) with predefined schemas that describe how data is structured and related. 
+Runs the app in the development mode.\
+Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
 
-    GraphQL - a query language and runtime for APIs, developed by Facebook. It lets clients request exactly the data they need, and nothing more, from 
-    a single API endpoint
+The page will reload when you make changes.\
+You may also see any lint errors in the console.
 
-Database Design:
-    Users - Users can have multiple properties, book and pay for multiple properties
-    Property - can have one owner or a group of owners owning it. one-to-one, one-to-many
-    Booking - can have one user or two for a specific property, but no two users can have the same property at the same time same day (double booking, one payment received in time, no cancelations -> alert the other user for the inavailability of the property if no payment already) one-to-one
-    Reviews - multiple users can make multiple reviews on the properties they visited, one user to many
-    Payments - One user can make a payment for a property, property is taken off the market, one-to-one
+### `npm test`
+
+Launches the test runner in the interactive watch mode.\
+See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+
+### `npm run build`
+
+Builds the app for production to the `build` folder.\
+It correctly bundles React in production mode and optimizes the build for the best performance.
+
+The build is minified and the filenames include the hashes.\
+Your app is ready to be deployed!
+
+See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+
+### `npm run eject`
+
+**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+
+If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+
+Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+
+You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+
+## Learn More
+
+You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+
+To learn React, check out the [React documentation](https://reactjs.org/).
+
+### Code Splitting
+
+This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+
+### Analyzing the Bundle Size
+
+This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+
+### Making a Progressive Web App
+
+This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+
+### Advanced Configuration
+
+This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+
+### Deployment
+
+This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+
+### `npm run build` fails to minify
+
+This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
