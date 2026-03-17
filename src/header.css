@@ -1,0 +1,93 @@
+.header__container{
+    display: flex;
+    justify-content: space-between;
+    padding:20px;
+    position:relative;
+}
+.logo{
+    color:rgb(238, 74, 101);
+    width:20%;
+    /* margin:0 auto; */
+    place-content: center;
+    display: flex;
+    justify-content: center;
+    a{
+        place-content: center;
+    }
+}
+/* .nav__container{
+    flex: 1;
+} */
+.logging__container{
+    display: flex;
+    width:20%;
+    padding: 0.5rem;
+    justify-content: space-between;
+    place-content: center;
+    /* place-items: center; */
+    a{
+        color:grey;
+        text-decoration: none;
+        font-size: 1rem;
+        place-content: center;
+    }
+    .language__setting, .menu-btn{
+        width:2rem;
+
+        img{
+            width:100%;
+            height:100%;
+            object-fit: contain;
+        }
+    }
+}
+.navigation__container{
+    width:100%;
+    /* align-items: center; */
+    /* place-content: center; */
+    place-items: center;
+    position:fixed;
+    border-radius: 20px;
+    top:10px;
+    left:50%;
+    transform: translate(-52%, 10%);
+    z-index: 100;
+}
+.navigation__container ul{
+    display: flex;
+    width:fit-content;
+    justify-content: space-between;
+    place-content: center;
+    border-radius: 20px;
+    background-color: white;
+    box-shadow: 10px 10px 10px 5px rgb(189, 183, 183);
+    li{
+        margin:0 1rem;
+        list-style: none;
+        font-size: 1.2rem;
+        padding:1rem;
+        transition: ease-in 1ms;
+        font-weight: 800;
+        font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+        a{
+            color:rgb(189, 183, 183);
+            text-decoration: none;
+            transition: ease-in 1ms;
+        }
+        a:hover{
+            color:rgb(238, 74, 101)
+        }
+    }
+}
+@media (max-width: 760px){
+    /* .navigation__container{
+        width:100%;
+        margin:.5rem;
+        top:0;
+        left:50%;
+        transform: translate(-52%, 10%);
+        ul li{
+            font-size: 1rem;
+        }
+    } */
+}
