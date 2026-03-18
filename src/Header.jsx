@@ -1,17 +1,21 @@
 import React, {useEffect, useState} from "react";
 import { Link } from "react-router-dom";
-import menuIcon from "./icons/menu-icon.png";
-import MenuIcon from "./icons/icons8-menu-30.png";
 import Logo from "./icons/icons8-airbnb-48.png";
 import Lang from "./icons/icons8-globe.gif"
 import "./header.css";
 import { useWindowScrollY } from "./useWindowSrollY";
 import NavigationMenu, { HeaderSearchComponent } from "./NavMenu";
+import { getIcon, getHouseRuleIcon,getAmenityIcon } from "./utils/iconUtils";
+import IconBan from "./utils/IconBan";
+import houseIcon from "./icons/house icon.jpg";
+import balloonIcon from "./icons/balloon icon.jpg";
+import bellIcon from "./icons/bell icon.jpg";
+
 
 const navItems =[
     {
         id:0,
-        icon:"",
+        icon:houseIcon,
         label:"Home",
         filters:[
             {
@@ -56,7 +60,7 @@ const navItems =[
     },
     {
         id: 1,
-        icon:"",
+        icon:balloonIcon,
         label:"Experiences",
         filters:[
             {
@@ -101,7 +105,7 @@ const navItems =[
     },
     {
         id:2,
-        icon:"",
+        icon:bellIcon,
         label:"Services",
         filters:[
             {
@@ -150,23 +154,22 @@ const Header =()=>{
 
     return(
         <div className="header__container">
-            <div className="top">
+            <div className="header__nav">
                 <div className="logo">
-                    <Link to="/">
-                        <img src={Logo} alt="airbnb"></img>
-                    </Link>
+                    <i className={`${getIcon('logo')}`}/>
+                    <p className="logo__highlight highlight">airbnb</p>
                 </div>
                 <NavigationMenu navItems={navItems} state={{active,setActive}}/>
                 <div className="logging__container">
-                    <div className="language__setting">
-                        <img src={Lang} />
+                    <button type="submit" className="host__btn">Become a host</button>
+                    <div className="rounded__icons">
+                        <i className={`${getIcon('globe')}`}></i>
                     </div>
-                    <div className="rounded_btn menu-btn btn">
-                        <img src={MenuIcon} alt="menu icon"></img>
+                    <div className="rounded__icons">
+                        <i className={`${getIcon("menu")}`}></i>
                     </div>
                 </div>
             </div>
-            <h3>Hello world</h3>
             <HeaderSearchComponent navItems={navItems} active={active && active}/>
         </div>
     )

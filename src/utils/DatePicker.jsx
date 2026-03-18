@@ -1,14 +1,13 @@
-import * as React from "react"
-import { Calendar } from "@/components/ui/calendar"
-import { Card, CardContent } from "@/components/ui/card"
-import { addDays } from "date-fns"
-import { DateRange } from "react-day-picker"
+import React, {useState} from "react";
+import { Calendar } from "@/components/ui/calendar";
+import { Card, CardContent } from "@/components/ui/card";
+import { addDays } from "date-fns";
 
-export function CalendarRange() {
-  const [dateRange, setDateRange] = React.useState<DateRange | undefined>({
+export function DatePicker() {
+  const [dateRange, setDateRange] =useState({
     from: new Date(new Date().getFullYear(), 0, 12),
     to: addDays(new Date(new Date().getFullYear(), 0, 12), 30),
-  })
+  });
 
   return (
     <Card className="mx-auto w-fit p-0">
@@ -25,5 +24,5 @@ export function CalendarRange() {
         />
       </CardContent>
     </Card>
-  )
+  );
 }
