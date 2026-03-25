@@ -1,5 +1,5 @@
 import React from "react";
-import { getIcon, getAmenityIcon, getHouseRuleIcon } from "./iconUtils";
+import { getIcon } from "./iconUtils";
 import "./iconBan.css";
 
 /**

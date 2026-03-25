@@ -1,13 +1,8 @@
-import React, {useState, useEffect} from "react";
-import { HeartIcon } from "./heartIcon";
+import React from "react";
 import heartIcon from "./icons/icons8-heart-50.png";
 import ratingStarIcon from "./icons/icons8-star-24.png";
-import { Link, Outlet } from "react-router-dom";
-import { useWindowScrollY } from "./useWindowSrollY";
-export const Listing =(props)=>{
-    const scrollY = useWindowScrollY();
-    const [isFavourite, setIsFavourite] = useState(false)
-
+import { Link } from "react-router-dom";
+export const Listing = (props) => {
     // Handle both old and new data structures
     const listing = props.listing;
     const propertyName = listing.title || listing.propertyName;
@@ -16,15 +11,9 @@ export const Listing =(props)=>{
     const location = listing.location;
     const street = location?.street || location?.neighborhood || '';
     const city = location?.city || '';
-    const province = location?.province || location?.state || '';
-    const suburb = location?.suburb || '';
-    const photo = listing.photo || listing.images?.[0] || '';
+    const photo = listing.mainImage || listing.photo || listing.images?.[0] || '';
     const ratings = listing.ratings || listing.rating || null;
     const isGuestFavourite = listing.isGuestFavourite || listing.isFavorite || false;
-
-    useEffect(()=>{
-        console.log("ScrollY:", scrollY)
-    },[scrollY])
 
     return (
             <div className="listing__card">

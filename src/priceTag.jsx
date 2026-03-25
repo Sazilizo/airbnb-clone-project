@@ -1,6 +1,6 @@
 import React from 'react';
 
-const PriceTag = ({ size = 24, color = 'currentColor', className = '', ...props }) => {
+const PriceTag = ({ size = 24, className = '', ...props }) => {
   return (
     <svg
       width={size}

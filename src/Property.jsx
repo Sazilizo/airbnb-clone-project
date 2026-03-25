@@ -1,111 +1,137 @@
-import { Outlet, useParams } from "react-router-dom";
-import React, {useEffect,useState} from "react";
+import React from "react";
+import { useParams } from "react-router-dom";
+import { useProperties } from "./contexts/PropertiesContext";
 import priceTag from "./icons/icons8-price-tag-48.png";
-import closeBtnIcon from "./icons/icons8-close-50.png"
-import "./property.css"
-import { useWindowScrollY } from "./useWindowSrollY";
-import NavigationMenu from "./NavMenu";
-import { useQuery } from "@tanstack/react-query";
-import { useFetch } from "./utils/useFetch";
+import "./property.css";
 import PriceTag from "./priceTag";
-const Property=()=>{
-    const {id} = useParams();
-    const scrollY = useWindowScrollY();
-    const [showOveralay, setShowOverlayer] = useState(false);
+const Property = () => {
+  const { id } = useParams();
+  const { properties, isLoading, error, refetch, resetProperties } = useProperties();
 
-    // Fetch the specific property by ID
-    const { data: property, isLoading, error } = useQuery({
-        queryKey: ['property', id], // Include id in query key for caching
-        queryFn: () => useFetch(`mock-properties/${id}`),
-        enabled: !!id, // Only run query if id exists
-        staleTime: 5 * 60 * 1000,
-        cacheTime: 10 * 60 * 1000,
-        // onSuccess: (data) => {
-        //     console.log('Fetched property:', data);
-        // },
-        onError: (error) => {
-            console.error('Error fetching property:', error);
-        }
-    });
+  const property = (properties || []).find((p) => p.id === Number(id)) || null;
 
-    useEffect(()=>{
-        console.log(property)
-    }, [property]);
+  const mainImage = property?.mainImage || property?.photo || property?.images?.[0] || "";
+  const featuredImages = property?.images?.filter((img) => img && img !== mainImage).slice(0, 4) || [];
 
-    // Show loading state
-    if (isLoading) {
-        return <div className="loading">Loading property...</div>;
-    }
+  // Show loading state
+  if (isLoading) {
+    return <div className="loading">Loading property...</div>;
+  }
 
-    // Show error state
-    if (error) {
-        return <div className="error">Error loading property: {error.message}</div>;
-    }
+  // Show error state
+  if (error) {
+    return <div className="error">Error loading property: {error.message}</div>;
+  }
 
-    // Show not found state
-    if (!property) {
-        return <p>Property not available.</p>;
-    }
-    return(
-        <>
-        <PriceTag/>
-            {/* <main className="propery__container">
-                <div className="property__header">
-                    <h1>{property.propertyName} in  {property.location.street}</h1>
+  // Show not found state
+  if (!property) {
+    return <p>Property not available.</p>;
+  }
+    return (
+      <main className="propery__container">
+        <PriceTag />
+
+        <div className="property__header">
+          <h1>{property.title || property.propertyName}</h1>
+          <p>
+            {property.location?.neighborhood || property.location?.street} {property.location?.city}
+            {property.location?.state && `, ${property.location.state}`}
+          </p>
+          <div className="property__actions">
+            <button type="button" onClick={() => refetch()}>
+              Refresh data
+            </button>
+            <button type="button" onClick={() => resetProperties()}>
+              Reset stored data
+            </button>
+          </div>
+        </div>
+
+        <div className="property__showcase">
+          <div className="property__main-image">
+            <img src={mainImage} alt={property.title || "Property image"} />
+          </div>
+          <div className="property__featured-images">
+            {featuredImages.map((src, idx) => (
+              <div key={idx} className="property__featured-image">
+                <img src={src} alt={`${property.title} view ${idx + 1}`} />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="property__description-wrapper">
+          <div className="property__host-information">
+            <div className="proprty__information-board">
+              <h3>{property.title || property.propertyName}</h3>
+              <p>
+                {property.guests} guests · {property.bedrooms} beds · {property.bathrooms} baths
+              </p>
+              {property.description && <p>{property.description}</p>}
+            </div>
+
+            {property.host?.name && (
+              <>
+                <div className="line__break" />
+                <div className="property__host-image">
+                  {property.host.profilePicture && (
+                    <img src={property.host.profilePicture} alt={property.host.name} />
+                  )}
+                  <div className="property_host_details">
+                    <h3>{property.host.name}</h3>
+                    {property.host.bio && <p>{property.host.bio}</p>}
+                  </div>
                 </div>
-                <div className="property__body">
-                    <div className="property__showcase">
-                        <div className="property__main-image">
-                            <img src={property.photo} alt={property.propertyName}></img>
-                        </div>
-                        <div className="property__featured-images">
-                                <div className="property__featured-image">
-                                    <img src={property.photo} alt={property.propertyName}/>
-                                </div>
-                                <div className="property__featured-image">
-                                    <img src={property.photo} alt={property.propertyName}/>
-                                </div>
-                                <div className="property__featured-image">
-                                    <img src={property.photo} alt={property.propertyName}/>
-                                </div>
-                                <div className="property__featured-image">
-                                    <img src={property.photo} alt={property.propertyName}/>
-                                </div>
-                        </div>
-                    </div>
+              </>
+            )}
+          </div>
+
+          <div className="property__description">
+            {property.amenities && (
+              <div className="property__amenities">
+                {property.amenities.map((amenity, idx) => (
+                  <div key={idx} className="property_amenity">
+                    {amenity.icon ? (
+                      <p>
+                        <span>
+                          <img src={amenity.icon} alt={amenity.name} />
+                        </span>
+                        {amenity.name}
+                      </p>
+                    ) : (
+                      <p>{amenity.name}</p>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="property__price">
+            <div className="property__price-card">
+              <div className="property__price-card-info_board">
+                <img src={priceTag} alt="property price includes all fees" />
+                <p>Property Price Includes All Fees</p>
+              </div>
+              <div className="product__price-card--body">
+                <div className="property__price-card-header">
+                  <h2>${property.pricePerNight || property.pricePerPerson} per night</h2>
                 </div>
-                <div className="property__description-wrapper">
-                    <div className="property__host-information">
-                        <div className="proprty__information-board">
-                            <h3>{property.propertyName}</h3>
-                            <p>{property.maxGuests} guests. {property.rooms} rooms. {property.ratings &&   <span>*  {property.ratings}</span>}</p>
-                            {property?.reviews && <span>{property.reviews}</span>}
-                        </div>
-                        <div className="line__break"></div>
-                        {
-                        property.host?.name && 
-                            <div className="property__host-image">
-                                <img src={property.host.photo} alt="property host photo"/>
-                                <div className="property_host_details">
-                                    <h3>{property?.host.name}</h3>
-                                </div>
-                            </div>
-                        }
-                        {property.host?.name && <div className="line__break"></div>}
-                        <div className="property__highlights">
-        
-                        </div>
-                        <PropertyAreaDescription setShowOverlayer={setShowOverlayer} showOveralay={showOveralay} AboutPropertyOverlay={AboutPropertyOverlay}/>
-                    </div>
-                    <div className="property__description">
-                        <Amenities property={property} />
-                    </div>
-                    <PropertyCheckInOut property={property}/>
+                <div className="property__check-availability">
+                  <div className="availability__dates">
+                    <div className="check__in">check in: {property.availability?.checkIn}</div>
+                    <div className="check__out">check out: {property.availability?.checkOut}</div>
+                  </div>
                 </div>
-            </main> */}
-        </>
-    )
-}
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    );
+  };
+
+  export default Property;
 
 // const AboutPropertyOverlay=({showOveralay, setShowOverlayer})=>{
 //     return(
@@ -187,6 +213,3 @@ const Property=()=>{
 //                 </div>
 //             </div>
 //         </div>
-//     )
-// }
-export default Property;

@@ -1,3 +1,12 @@
+const apartment1 = new URL("./assets/apartment_1.webp", import.meta.url).href;
+const apartment4 = new URL("./assets/apartment_4.avif", import.meta.url).href;
+const apartment5 = new URL("./assets/apartment_5.avif", import.meta.url).href;
+const apartment6 = new URL("./assets/apartment_6.avif", import.meta.url).href;
+const apartment7 = new URL("./assets/apartment_7.avif", import.meta.url).href;
+const apartment8 = new URL("./assets/apartment_8.avif", import.meta.url).href;
+const apartment9 = new URL("./assets/apartment_9.avif", import.meta.url).href;
+const apartment10 = new URL("./assets/apartment_10.webp", import.meta.url).href;
+
 export const mockProperties = [
   {
     id: 1,
@@ -23,7 +32,7 @@ export const mockProperties = [
       responseTime: "within an hour"
     },
     propertyType: "Entire apartment",
-    bedrooms: 0,
+    bedrooms: 1,
     bathrooms: 1,
     guests: 2,
     beds: 1,
@@ -72,7 +81,9 @@ export const mockProperties = [
         date: "2023-09-22"
       }
     ],
-    images: [], // Empty array for images
+    photo: apartment1,
+    mainImage: apartment1,
+    images: [apartment1, apartment4, apartment5],
     availability: {
       checkIn: "2024-01-01",
       checkOut: "2024-12-31"
@@ -146,7 +157,9 @@ export const mockProperties = [
         date: "2023-11-05"
       }
     ],
-    images: [],
+    photo: apartment4,
+    mainImage: apartment4,
+    images: [apartment4, apartment5, apartment6],
     availability: {
       checkIn: "2024-01-01",
       checkOut: "2024-12-31"
@@ -225,7 +238,9 @@ export const mockProperties = [
         date: "2023-08-14"
       }
     ],
-    images: [],
+    photo: apartment5,
+    mainImage: apartment5,
+    images: [apartment5, apartment6, apartment7],
     availability: {
       checkIn: "2024-01-01",
       checkOut: "2024-12-31"
@@ -299,7 +314,9 @@ export const mockProperties = [
         date: "2023-09-30"
       }
     ],
-    images: [],
+    photo: apartment6,
+    mainImage: apartment6,
+    images: [apartment6, apartment7, apartment8],
     availability: {
       checkIn: "2024-01-01",
       checkOut: "2024-12-31"
@@ -371,7 +388,9 @@ export const mockProperties = [
         date: "2023-07-18"
       }
     ],
-    images: [],
+    photo: apartment7,
+    mainImage: apartment7,
+    images: [apartment7, apartment8, apartment9],
     availability: {
       checkIn: "2024-01-01",
       checkOut: "2024-12-31"
@@ -455,7 +474,9 @@ export const mockProperties = [
         date: "2023-10-08"
       }
     ],
-    images: [],
+    photo: apartment8,
+    mainImage: apartment8,
+    images: [apartment8, apartment9, apartment10],
     availability: {
       checkIn: "2024-01-01",
       checkOut: "2024-12-31"
@@ -530,7 +551,9 @@ export const mockProperties = [
         date: "2023-08-25"
       }
     ],
-    images: [],
+    photo: apartment9,
+    mainImage: apartment9,
+    images: [apartment9, apartment10, apartment1],
     availability: {
       checkIn: "2024-01-01",
       checkOut: "2024-12-31"
@@ -602,7 +625,9 @@ export const mockProperties = [
         date: "2023-09-05"
       }
     ],
-    images: [],
+    photo: apartment10,
+    mainImage: apartment10,
+    images: [apartment10, apartment1, apartment4],
     availability: {
       checkIn: "2024-01-01",
       checkOut: "2024-12-31"
@@ -684,7 +709,9 @@ export const mockProperties = [
         date: "2023-11-20"
       }
     ],
-    images: [],
+    photo: apartment1,
+    mainImage: apartment1,
+    images: [apartment1, apartment5, apartment6],
     availability: {
       checkIn: "2024-01-01",
       checkOut: "2024-12-31"
@@ -759,7 +786,9 @@ export const mockProperties = [
         date: "2023-10-15"
       }
     ],
-    images: [],
+    photo: apartment4,
+    mainImage: apartment4,
+    images: [apartment4, apartment7, apartment8],
     availability: {
       checkIn: "2024-01-01",
       checkOut: "2024-12-31"
