@@ -1,0 +1,19 @@
+.icon-ban{
+    width:1.8rem;
+    height:1.8rem;
+    border:2px solid #858484;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+.icon-ban::after{
+    position:absolute;
+    top:50%;
+    content: '';
+    width:1.8rem;
+    height:0.1rem;
+    background-color: #858484;
+    transform: rotate(125deg);
+}

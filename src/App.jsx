@@ -1,15 +1,11 @@
-import React, {useEffect, useState} from "react"
+import React from "react";
 import { Outlet } from "react-router-dom";
 import Header from "./Header";
-import Listings from "./Listings";
 import { AppRoutes } from "./Routing";
 import "./App.css";
-import "./buttons.css"
-import { useWindowScrollY } from "./useWindowSrollY";
-import NavigationMenu from "./NavMenu";
+import "./buttons.css";
 function App() {
   const date = new Date();
-  const scrollY = useWindowScrollY();
 
   return (
     <div className="App" style={{position:"relative"}}>
